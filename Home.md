@@ -13,8 +13,7 @@ Please, use the following links to access our guides on how to use the **RAMvade
 * [The Injector](LearnInjector): inject binary code and data into other process' memory space!
 * [Advanced topics](LearnEndiannessPointersErrorHandling): endianness, pointers and error handling.
 
-**[API reference](http://ramvader.sourceforge.net/API/)** is also available online for the **RAMvader** library.
-*NOTE: you can download it as well for offline usage in the [project's files page](https://sourceforge.net/projects/ramvader/files/).*
+**[API reference](https://vinicius-ras.github.io/ramvader/docs/API/)** is also available online for the **RAMvader** library.
 
 # About the library's source code... #
 
