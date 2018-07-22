@@ -21,19 +21,19 @@ Thus, the **Memory Alteration Sets** feature turns the **[Injector](https://vini
 
 ## Briefing on the Injector class ##
 
-You can define multiple code caves, and you can see each one of them as a new "function" that you are injecting into the target process' code. You can also define multiple variables to be injected into the target process' memory space to be used for several different things, as you would expect in any program. Thus, you must have a way to identify each code cave (function) and each variable that you have injected into the target process. The RAMvader library expects you to identify each of these different code caves and variables **through enumerations in your code**.
+You can define multiple code caves, and you can see each one of them as a new "function" that you are injecting into the target process' code. You can also define multiple variables to be injected into the target process' memory space to be used in your custom functions (code caves). Thus, you must have a way to identify each code cave (function) and each variable that you have injected into the target process. The RAMvader library expects you to identify each of these different code caves and variables **through enumerations in your code**.
 
 For **Memory Alteration Sets** this is not different: just like with each variable and each code cave that you need the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** to inject into the target process' memory space, each set of alterations must also be identified by an enumerator.
 
-As you will learn in the following paragraphs, you need to provide definitions (during runtime) which specify the **binary code for the code caves**, the **values and types of the variables** you are injecting, and the **memory alteration sets**. All of these definitions are optional, as you might choose not to use code caves, injection variables or memory alteration sets - these are three independent things, although you can mix them together if you want. You can provide the aforementioned definitions to an instantiated **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** object. **Memory alteration sets** are created by using the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** methods, while **code caves**' and **injection variables**' definitions can be created independently.
+As you will learn in the following paragraphs, you need to provide definitions (during runtime) which specify the **binary code for the code caves**, the **initial values and types of the variables** you are injecting, and the modification fragments which belong to each one of the **memory alteration sets** you want to use. All of these definitions are optional, as you might choose not to use code caves, injection variables and/or memory alteration sets - these are three independent things, although you can mix them together whenever you desire to do so. You can provide the aforementioned definitions to an instantiated **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** object.
 
-The **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** class is a generic class which receives three parameters:
+The **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** class is a generic class which receives three generic parameters:
 
 * **1.** The first parameter is the enumeration used to identify the **memory alteration sets**.
 * **2.** The second one is the enumeration used to identify the **code caves**. This documentation will explain the process of building a **[CodeCaveDefinition](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_code_cave_definition.html)** during runtime, for the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** to know the bytes that compose each code cave, so that it can inject the code caves into the target process' memory space.
 * **3.** The third and last parameter is the enumeration used to identify the **injection variables**. This documentation will explain the process of building a **[VariableDefinition](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_variable_definition.html)** during runtime, for the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** to know the type of variable and initial value that it needs to inject into the target process' memory space.
 
-So you are required to pass these three types of enumerations for the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)**. Whenever you do not need one of these enumerations, you may safely declare an empty enumeration, but you may **not** omit the declaration of any of these enumerations. That is: if you do not want to use Memory Alteration Sets, just declare an empty enumeration with no identifiers for any memory alteration set; if you do not want to inject code caves into the target process' memory space, then just declare an empty enumerations containing no identifiers for code caves; and if you do not want to inject any variables, just declare an empty enumeration, containing no identifiers for variables.
+You are required to pass these three types of enumerations for the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)**. Whenever you do not need to use one or more of these features (code injection, variable injection and/or memory alteration sets), you may safely declare an empty/dummy enumeration and use it as the corresponding generic parameter.
 
 It is up to you whether you use all the functionalities the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** offers or just part of them! It is also up to you to define the way you mix these parts. E.g.: you can decide NOT to use the **memory alteration sets**, while you create **code caves** that have references to the addresses of **injected variables** which your program controls, for your program to dynamically alter the behaviour of the target process by setting the **injected variables**' values, for instance.
 
@@ -41,7 +41,7 @@ It is up to you whether you use all the functionalities the **[Injector](https:/
 
 The **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** only works when associated with a **[RAMvaderTarget](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html)** object which represents the target process. All reading and writing operations that the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** performs are done by using its associated **[RAMvaderTarget](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html)** instance. So, after the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** is instantiated, you need to specify the **[RAMvaderTarget](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html)** it is associated to.
 
-The following code instantiates an **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** object whose **Memory Alteration Sets**' identifiers are defined in the  code caves are defined in the *EMyMemoryAlterationSets* enumeration, **code caves**' identifiers are defined in the *EMyCodeCaves* enumeration, and **injection variables**' identifiers are defined in the *EMyVariables* enumeration. After the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** is instantiated, we associate it to a previously instantiated and configured **[RAMvaderTarget](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html)** object, which will be used to access the target process' memory space. This is done by calling the **[SetTargetProcess()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html#ab4b96e9bde1814486e8a0b3d866826c9)** method.
+The following code instantiates an **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** object whose generic parameters are set to some custom/imaginary enumerations types (for the sake of this example only): **Memory Alteration Sets**' identifiers are defined in the *EMyMemoryAlterationSets* enumeration, **code caves**' identifiers are defined in the *EMyCodeCaves* enumeration, and **injection variables**' identifiers are defined in the *EMyVariables* enumeration. After the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** is instantiated, we associate it to a previously instantiated and configured **[RAMvaderTarget](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html)** object, which will be used to access the target process' memory space. This is done by calling the **[SetTargetProcess()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html#ab4b96e9bde1814486e8a0b3d866826c9)** method.
 
 ~~~~~~
 // Instantiates an Injector
@@ -52,7 +52,7 @@ var injectorObj = new Injector<EMyMemoryAlterationSets, EMyCodeCaves, EMyVariabl
 injectorObj.SetTargetProcess( myTarget );
 ~~~~~~
 
-After we have an instantiated **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)**, we can begin operating on it. We can define **injection variables**, **code caves** and **Memory Alteration Sets** on it. These operations will be discussed in the next sessions.
+After we have an instantiated **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)**, we can begin operating on it. We can define **injection variables**, **code caves** and **Memory Alteration Sets** on it. These operations will be discussed in the next sections.
 
 
 ## Defining "Variables" to be injected ##
@@ -76,7 +76,7 @@ enum EMyVars
 
 
 
-// Consider the "injector" variable is a reference for the Injector class...
+// Consider the "injector" variable is a reference to an instance of the Injector class...
 
 // Define the "EMyVars.evMyFirstVar" variable as
 // an int (Int32) variable with initial value of 123
@@ -149,15 +149,15 @@ injector.SetCodeCaveDefinition( ECodeCave.evSimpleCodeCave, simpleCodeCaveDefini
  * no way to tell the addresses until the Injector effectivelly
  * injects the code into the target process' memory space):
  *
- * OPCODES | ASSEMBLY INSTRUCTIONS
+ * OPCODES        | ASSEMBLY INSTRUCTIONS
  * -------------------------------
- * 51                    - push ecx
- * 8B 0D ????????        - mov ecx,[ptrVar1]
- * B4 07                 - mov ah,07
- * 01 C8                 - add eax,ecx
- * 59                    - pop ecx
- * 89 05 ????????        - mov [ptrVar2],eax
- * C3                    - ret 
+ * 51             | push ecx
+ * 8B 0D ???????? | mov ecx,[ptrVar1]
+ * B4 07          | mov ah,07
+ * 01 C8          | add eax,ecx
+ * 59             | pop ecx
+ * 89 05 ???????? | mov [ptrVar2],eax
+ * C3             | ret 
  * */
 var complexCodeCaveDefinition = injector.NewCodeCave()
     .Bytes(0x51, 0x8B, 0x0D)
@@ -169,6 +169,7 @@ var complexCodeCaveDefinition = injector.NewCodeCave()
 injector.SetCodeCaveDefinition( ECodeCave.evComplexCodeCave, complexCodeCaveDefinition );
 ~~~~~~
 
+You will learn on the following sections the details about how to effectively make the target process execute the code caves which you have defined.
 
 ## Details about definitions of Code Caves and Injection Variables... ##
 
@@ -191,7 +192,7 @@ You can, however, undo the injection (by first clearing-up any code on the targe
 
 It's time to learn how to effectivelly command the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** to inject the code caves and variables you have defined.
 
-When everything (**code caves**, **injection vriables** and **Memory Alteration Sets**) is set-up on the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** and ready, you can perform the injection by calling the **[Inject()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html#a96b48ff9f2c0bb415c94810299982159)** method. This method has two overloads. If you call this method without any parameters, the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** will automatically try to allocate extra memory on the target process' memory space, and will use that allocated memory to inject the code and variables. The second version of the method receives an address (**[MemoryAddress](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_memory_address.html)** value) indicating where the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** should inject its code caves and variables. This second version can be used if you want to deal with memory allocation yourself, or if for any reason you cannot allocate extra memory in the target process' memory space (e.g., the target process' has some sort of protection which prevents other processes from allocating memory on it).
+When everything (**code caves**, **injection variables** and **Memory Alteration Sets**) is set-up on the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** and ready, you can perform the injection by calling the **[Inject()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html#a96b48ff9f2c0bb415c94810299982159)** method. This method has two overloads. If you call this method without any parameters, the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** will automatically try to allocate extra memory on the target process' memory space, and will use that allocated memory to inject the code and variables. The second version of the method receives an address (**[MemoryAddress](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_memory_address.html)** value) indicating where the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** should inject its code caves and variables. This second version can be used if you want to deal with memory allocation yourself, or if for any reason you cannot allocate extra memory in the target process' memory space (e.g., the target process' has some sort of protection which prevents other processes from allocating memory on it).
 
 ~~~~~~
 // INJECTION METHOD 1:
@@ -220,7 +221,7 @@ injectorObj.ResetAllocatedMemoryData();
 
 # Dealing with injected variables
 
-After you have performed the injection operation on the target process' memory space, you can use the **[GetInjectedVariableAddress()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html#ac4ffbfd0350eab1ca5a503b57e7f2c51)** method to retrieve the address where a specific variable has been injected into the target process' memory space. Retrieved addresses are given as **IntPtr** objects. This method will throw exceptions if it is used before the **[Inject()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html#a96b48ff9f2c0bb415c94810299982159)** method is called.
+After you have performed the injection operation on the target process' memory space, you can use the **[GetInjectedVariableAddress()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html#ac4ffbfd0350eab1ca5a503b57e7f2c51)** method to retrieve the address where a specific variable has been injected into the target process' memory space. Retrieved addresses are given as **AbsoluteMemoryAddress** objects. This method will throw exceptions if it is used before the **[Inject()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html#a96b48ff9f2c0bb415c94810299982159)** method is called.
 
 The retrieved address can be used for debugging, or you can use a **[RAMvaderTarget](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html)** object to read the variable's value or write a new value to it (update its value).
 
@@ -229,7 +230,7 @@ The retrieved address can be used for debugging, or you can use a **[RAMvaderTar
 // Assuming "myTargetProc" is an instance of its associated RAMvaderTarget..
 
 // Retrieve the address of a variable and update its value
-IntPtr myVarAddress = injectorObj.GetInjectedVariableAddress( EMyVariables.evPlayerHP );
+AbsoluteMemoryAddress myVarAddress = injectorObj.GetInjectedVariableAddress( EMyVariables.evPlayerHP );
 
 // Update the value of the variable to 321
 myTargetProc.WriteToTarget( myVarAddress, (Int32) 321 );
@@ -265,9 +266,9 @@ For both methods (by manually writing CALL/JUMP instructions or by using the new
 
 First, if the code cave is called through a CALL instruction from Assembly, you must write the code cave like you would write a function in Assembly. This effectivelly means that you must remember that at the end of the code cave you must use a **RET** instruction to return from the function to the point where the call to it was made.
 
-Secondly, there is a parameter for the methods that write CALL instructions that specify the size of the instruction that is being replaced by the CALL instruction. The **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** knows that a (*x86*) CALL instruction takes 5 bytes in memory, and uses the size that you give to fill any extra bytes after these 5 bytes with NOP instructions, so that the program won't crash when the call to the code cave returns. If the instruction you are trying to replace is less that 5 bytes, the method will fail. In that case, you might need to replace more than one instruction until the size of this set of replaced instruction reaches 5 bytes or more.
+Secondly, there is a parameter for the methods that write CALL/JMP instructions that specify the size of the instruction that is being replaced by the CALL/JMP instruction. The **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** knows that a (*x86*) CALL instruction, for example, takes 5 bytes in memory, and uses the size that you give to fill any extra bytes after these 5 bytes with NOP instructions, so that the program won't crash when the call to the code cave returns. If the instruction you are trying to replace is less that 5 bytes, the method will fail. In that case, you might need to replace more than one instruction until the size of this set of replaced instruction reaches 5 bytes or more. The same applies analogously to JMP instructions.
 
-Also, when writing a CALL/JUMP detour, always remember to keep the program's stacks balanced and ensure that the instructions surounding the CALL/JUMP instruction will be executed correctly when the code cave returns from its execution. Keep the instructions surounding the CALL/JUMP instruction consistent! Remember that the CALL instruction pushes the return address of the procedure to the stack, which must be manually popped out of the stack or should be popped by using the RET instruction (which is the recommended way).
+Also, when writing a CALL/JUMP detour, always remember to keep the program's stacks balanced and ensure that the instructions surrounding the CALL/JUMP instruction will be executed correctly when the code cave returns from its execution. Keep the instructions surounding the CALL/JUMP instruction consistent! Remember that the CALL instruction pushes the return address of the procedure to the stack, which must be manually popped out of the stack or should be popped by using the RET instruction (which is the recommended way).
 
 The following example places a CALL instruction at the point 0xAABBCCDD of the target process' program to call the code cave identified by the "*ECodeCaves.evMyCodeCave*" enumerator, and tells the **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** that this CALL instruction will be replacing an instruction that is 6 bytes long (e.g., the instruction "mov ecx, dword ptr \[1122AABB]" would be written in an x86-based system as the following 6-bytes sequence: 8B 0D BB AA 22 11). The **[Injector](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_code_injection_1_1_injector.html)** will then know that it needs to write the 5-bytes CALL instructions followed by 1 NOP instruction (each NOP instruction occupies 1 byte only).
 
