@@ -3,7 +3,7 @@
 
 To have access to the **[RAMvader namespace](https://vinicius-ras.github.io/ramvader/docs/API/namespace_r_a_mvader.html)** and its classes in your project, you should first choose one of the following options of deployment:
 
-- **(RECOMMENDED) Use the DLL**: you can download a precompiled copy of the Dynamic Linking Library (DLL) generated for the RAMvader project. The DLL can be obtained by downloading the binaries on RAMvader's Sourceforge project page. Then, open up your project and add a reference to the DLL you have downloaded. Doing this will enable you to use the RAMvader namespace and its classes. This is the recommended way to use the library, as you don't have to deal with any compilation issues, you can always ensure you're using a stable version of the library and you can easily update the DLL in future releases.
+- **(RECOMMENDED) Use the DLL**: you can download a precompiled copy of the Dynamic Linking Library (DLL) generated for the RAMvader project. The DLL can be obtained by downloading the binaries on RAMvader's project page. Then, open up your project and add a reference to the DLL you have downloaded. Doing this will enable you to use the RAMvader namespace and its classes. This is the recommended way to use the library, as you don't have to deal with any compilation issues, you can always ensure you're using a stable version of the library and you can easily update the DLL in future releases.
 - **Compile the RAMvader project**: alternatively, you can download a copy of the RAMvader's library solution and compile it. It is only necessary to compile the "RAMvader" project which is in the solution. The compilation of this project will generate the Dynamic Linking Library (DLL) file which can be referenced into your own project for the RAMvader classes and namespaces to be used.
 - **Include the source files in your project**: you can also copy all the files under the "RAMvader" project into your own project. This might be the easiest approach for inexperienced programmers, but is also the least recommended one: the source files and their structures might change a lot, turning future updates impractical.
 
@@ -42,18 +42,17 @@ There are some points to highlight for the attachment process:
 - You can get a list of the running processes in your local machine by calling the standard [Process.GetProcesses()](http://msdn.microsoft.com/en-us/library/1f3ys1f9(v=vs.110).aspx) method.
 - Your application might not be able to attach to every process running into the local machine. Always ensure that your application is run with the necessary privileges and any necessary security configurations set up, before attempting to attach to a target process. As a general rule, the attachment will fail for any cases where a call to [WinAPI's OpenProcess() function](http://msdn.microsoft.com/en-us/library/windows/desktop/ms684320(v=vs.85).aspx) on the target process would fail.
 
-Finally, when you're all done playing with the other process' memory (you'll learn how to do that soon!), it is a good idea to detach the **[RAMvaderTarget](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html)** object from it, to release any used resources. For programmers experienced with the WinAPI, detaching from the target process really means that the Handle to the process which has been opened will now be closed. For inexperienced programmers, just know that it is always a good idea to detach from the target process whenever you don't need it anymore, to free precious resources for the Operating System. Process detachment is done by calling the "**[DetachFromProcess()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html#a6a92483b2a33f40d46b46afe0ce0671d)**" method, which returns a bool indicating if the operation was successful.
+Finally, when you're all done playing with the other process' memory (which will be explained in the next section), it is a good idea to detach the **[RAMvaderTarget](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html)** object from it, to release any used resources. For programmers experienced with the WinAPI, detaching from the target process really means that the Handle to the process which has been opened will now be closed. For inexperienced programmers, just know that it is always a good idea to detach from the target process whenever you don't need it anymore, to free precious resources for the Operating System. Process detachment is done by calling the "**[DetachFromProcess()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html#a6a92483b2a33f40d46b46afe0ce0671d)**" method, which returns a bool indicating if the operation was successful.
 
 ~~~~~~
-// Detach RAMvaderTarget from a
-// previously attached process
+// Detach RAMvaderTarget from a previously attached process
 if ( myTarget.DetachFromProcess() == false )
    Console.WriteLine( "Failed to detach!!" );
 ~~~~~~
 
 After detaching from a process, the **[RAMvaderTarget](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html)** object cleans itself up. This means **you can *reuse* it to attach to another process safely**. That is, if you want, you do not need to instantiate a new **[RAMvaderTarget](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html)** to open another process after detaching from a previous one: just attach it to a new process.
 
-You might check if a **[RAMvaderTarget](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html)** instance is attached to a process by calling the "**[IsAttached()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html#a75f84b09700d7c2cce4860eef06c726d)**" method, which returns a flag indicating if the instance is currently attached to a process. You might also retrieve the **Process** object, corresponding to the attached process, by calling "**[GetAttachedProcess()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html#a257761fc8a4ff66d0cf5560edc967504)**". This last method might return a *null* value, if the **[RAMvaderTarget](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html)** instance is currently not attached to any Process.
+You might check if a **[RAMvaderTarget](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html)** instance is attached to a process by calling the "**[IsAttached()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html#a75f84b09700d7c2cce4860eef06c726d)**" method, which returns a flag indicating if the instance is currently attached to a process. You might also retrieve the **Process** object, corresponding to the attached process, by calling "**[GetAttachedProcess()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html#a257761fc8a4ff66d0cf5560edc967504)**". This last method might return a *null* value if the **[RAMvaderTarget](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html)** instance is currently not attached to any Process.
 
 # Memory I/O operations #
 ### Methods to read from / write to target process' memory space ###
@@ -62,7 +61,7 @@ After attaching a **[RAMvaderTarget](https://vinicius-ras.github.io/ramvader/doc
 
 * ... have several overloads to work with many basic types of data supported by the library.
 * ... return a bool value, which indicate if the writing/reading operation has been performed with success.
-* ... receive a first parameter of type **IntPtr** which indicate the address, on the target **Process**' memory space, where you want the method to operate.
+* ... receive a first parameter of type **MemoryAddress** which indicate the address, on the target **Process**' memory space, where you want the method to operate. The **MemoryAddress** class will be further explained on the next section of this document.
 * ... have an overload specialized for writing/reading an array of bytes. In fact, all overloads convert other basic types to sequences of bytes and call this specific byte-array-based overload.
 
 You should read the API documentation for the "**[ReadFromTarget()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html#ab8d75cf10157b3d246735a018bce7545)**" and "**[WriteToTarget()](https://vinicius-ras.github.io/ramvader/docs/API/class_r_a_mvader_1_1_r_a_mvader_target.html#aa5fc5ea1fa96d3616f339af10c6a75cf)**" method overloads and know them well, as these are probably the most important methods of the library - they are the core of the library's main operations. Notice that for the reading methods, with the exception of the byte-array-based overload, you have to pass references to the variables which will receive the data. So, don't forget to add the *ref* keyword to those calls.
@@ -99,7 +98,7 @@ myTarget.ReadFromTarget( targetAddr, ref myVar );
 // Write an unsigned 64-bits integer with value 123 to 0xBABACA0
 UInt64 dataToWrite = 123;   // stores the data that will be written
                             // to the target Process' memory
-IntPtr targetAddr = new IntPtr( new AbsoluteMemoryAddress( 0xBABACA0 ) );
+MemoryAddress targetAddr = new AbsoluteMemoryAddress( 0xBABACA0 );
 myTarget.WriteToTarget( targetAddr, dataToWrite );
 
 
@@ -124,7 +123,7 @@ myTarget.WriteToTarget( new AbsoluteMemoryAddress( 0x80808080 ), myBuffer );
 
 
 // Write an integer to the address with an offset of +0xABC
-// from an imaginary game's main module
+// from an imaginary game's main module base position
 int myIntVar = 123;
 myTarget.WriteToTarget( new ModuleOffsetMemoryAddress( myTarget, "CoolImaginaryMainModule.exe", 0xABC ), myBuffer );
 ~~~~~~
