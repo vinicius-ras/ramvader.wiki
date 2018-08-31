@@ -6,6 +6,8 @@
 
 The main, initial purpose of **RAMvader** is to provide a library that can be used in the development of game trainers (software for creating "game hacks"), but it might also fit other purposes, such as antivirus/security software, machine learning, benchmarking, and others.
 
+**RAMvader** currently supports **.NET Framework 4.5** or superior.
+
 # How to use the library? #
 Please, use the following links to access our guides on how to use the **RAMvader** library:
 
