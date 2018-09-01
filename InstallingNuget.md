@@ -8,7 +8,7 @@ To install the package through Visual Studio's Package Manager UI, open up your 
 
 ![Open Package Manager UI in Visual Studio.](https://raw.githubusercontent.com/vinicius-ras/ramvader/gh-pages/wiki/InstallingNuget/install-nuget-package-ui-1.png)
 
-The Package Manager UI window will then be opened, as shown in the figure below. In this window, select the **Browse** tab (1) to look for online packages, type the name of this library in the searchbox (2), and search for the library. Select the found library from the list (3), and then you will have the option to select the version to be installed, and then click the **Install** button (4).
+The Package Manager UI window will then be opened, as shown in the figure below. In this window, select the **Browse** tab (1) to look for online packages, type the name of this library in the searchbox (2), and search for the library ("RAMvader"). Select the found library from the list (3), and then you will have the option to select the version to be installed, and then click the **Install** button (4).
 
 ![Install the library through Package Manager UI in Visual Studio.](https://raw.githubusercontent.com/vinicius-ras/ramvader/gh-pages/wiki/InstallingNuget/install-nuget-package-ui-2.png)
 
