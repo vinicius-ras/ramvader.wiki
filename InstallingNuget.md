@@ -2,7 +2,7 @@ This page describes how to install the RAMvader library by using the NuGet packa
 
 Each of the following sections will describe a one way of installing the RAMvader library in your project, each with their own advantages and disadvantages. Consider all of the options, and choose whichever option you like most.
 
-# Visual Studio: Package Manager UI #
+# Option #1: Visual Studio Package Manager UI #
 
 To install the package through Visual Studio's Package Manager UI, open up your project in Visual Studio, right click your project's name in Solution Explorer and select **Manage NuGet Packages**, as illustrated in the figure below.
 
@@ -15,7 +15,7 @@ The Package Manager UI window will then be opened, as shown in the figure below.
 
 
 
-# Visual Studio: Package Manager Console #
+# Option #2: Visual Studio Package Manager Console #
 
 Visual studio also offers a Powershell console which can be used to manage NuGet packages: the **Package Manager Console**. It can be accessed through the **Tools > NuGet Package Manager > Package Manager Console** menu command.
 
@@ -29,7 +29,7 @@ You can then use the `Install-Package RAMvader` command to install the library.
 
 
 
-# Other CLI Tools #
+# Option #3: Other CLI Tools #
 
 There are also two other Command Line Interface tools which can be used to install the package: the DotNet CLI and the NuGet CLI. These tools will not be covered in this document, but the procedures and refereces for NuGet package installation through these tools can be found in:
 
